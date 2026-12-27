@@ -1,0 +1,27 @@
+{
+  "name": "utility-vision-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Utility Vision product launch film (64s 16:9 master + 30s 9:16 Reels) in Remotion with drop-in real product screenshots.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "build": "remotion bundle src/index.ts",
+    "render:64s": "remotion render src/index.ts LaunchFilm64s out/utility-vision-launch-64s.mp4 --codec=h264 --pixel-format=yuv420p --crf=18",
+    "render:reels": "remotion render src/index.ts Reels30s out/utility-vision-reels-9x16-30s.mp4 --codec=h264 --pixel-format=yuv420p --crf=18",
+    "render:hero-loop": "remotion render src/index.ts LaunchFilm64s out/hero-loop-8s.mp4 --frames=0-239 --muted --codec=h264 --pixel-format=yuv420p --crf=20",
+    "still:thermal": "remotion still src/index.ts LaunchFilm64s out/still-thermal.png --frame=1700",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.551",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "typescript": "^5.6.3"
+  }
+}
